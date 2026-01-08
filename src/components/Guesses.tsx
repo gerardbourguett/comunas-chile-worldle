@@ -17,17 +17,15 @@ export function Guesses({
   countryInputRef,
 }: GuessesProps) {
   return (
-    <div>
-      <div className="grid grid-cols-7 gap-1 text-center">
-        {Array.from(Array(rowCount).keys()).map((index) => (
-          <GuessRow
-            key={index}
-            guess={guesses[index]}
-            settingsData={settingsData}
-            countryInputRef={countryInputRef}
-          />
-        ))}
-      </div>
+    <div className="space-y-2">
+      {Array.from(Array(rowCount).keys()).map((index) => (
+        <GuessRow
+          key={index}
+          guess={guesses[index]}
+          settingsData={settingsData}
+          countryInputRef={countryInputRef}
+        />
+      ))}
     </div>
   );
 }

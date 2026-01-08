@@ -1,24 +1,361 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-html, body, #root {
-  min-height: 100%;
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  html, body, #root {
+    min-height: 100%;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    @apply bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100;
+    @apply dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-800 dark:to-slate-900;
+    @apply text-slate-800 dark:text-slate-100;
+    @apply transition-colors duration-300;
+    margin: 0;
+  }
+
+  /* Scrollbar personalizado */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-100 dark:bg-slate-800;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-slate-600;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400 dark:bg-slate-500;
+  }
+
+  /* Selección de texto */
+  ::selection {
+    @apply bg-chile-blue/20 text-chile-blue;
+  }
+
+  .dark ::selection {
+    @apply bg-chile-blue/30 text-blue-200;
+  }
 }
 
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer components {
+  /* Glass morphism effect */
+  .glass {
+    @apply bg-white/70 dark:bg-slate-800/70;
+    @apply backdrop-blur-lg;
+    @apply border border-white/20 dark:border-slate-700/50;
+    @apply shadow-glass dark:shadow-glass-dark;
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl;
+  }
+
+  /* Cards modernos */
+  .card {
+    @apply bg-white dark:bg-slate-800;
+    @apply rounded-xl shadow-card;
+    @apply transition-all duration-300;
+    @apply hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+
+  /* Botones modernos */
+  .btn {
+    @apply px-4 py-2.5 rounded-xl font-semibold;
+    @apply transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply active:scale-95;
+  }
+
+  .btn-primary {
+    @apply btn;
+    @apply bg-gradient-to-r from-chile-blue to-chile-blue-light;
+    @apply hover:from-chile-blue-light hover:to-chile-blue;
+    @apply text-white shadow-lg;
+    @apply focus:ring-chile-blue/50;
+  }
+
+  .btn-success {
+    @apply btn;
+    @apply bg-gradient-to-r from-emerald-500 to-green-500;
+    @apply hover:from-emerald-600 hover:to-green-600;
+    @apply text-white shadow-lg shadow-emerald-500/25;
+    @apply focus:ring-emerald-500/50;
+  }
+
+  .btn-secondary {
+    @apply btn;
+    @apply bg-slate-100 dark:bg-slate-700;
+    @apply hover:bg-slate-200 dark:hover:bg-slate-600;
+    @apply text-slate-700 dark:text-slate-200;
+    @apply focus:ring-slate-400/50;
+  }
+
+  .btn-ghost {
+    @apply btn;
+    @apply bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800;
+    @apply text-slate-600 dark:text-slate-300;
+  }
+
+  .btn-icon {
+    @apply p-2.5 rounded-xl;
+    @apply transition-all duration-200;
+    @apply hover:bg-slate-100 dark:hover:bg-slate-800;
+    @apply active:scale-90;
+    @apply focus:outline-none focus:ring-2 focus:ring-chile-blue/30;
+  }
+
+  /* Input moderno */
+  .input {
+    @apply w-full px-4 py-3 rounded-xl;
+    @apply bg-white dark:bg-slate-800;
+    @apply border-2 border-slate-200 dark:border-slate-700;
+    @apply text-slate-800 dark:text-slate-100;
+    @apply placeholder:text-slate-400 dark:placeholder:text-slate-500;
+    @apply transition-all duration-200;
+    @apply focus:outline-none focus:border-chile-blue focus:ring-4 focus:ring-chile-blue/10;
+  }
+
+  /* Badge/Chip */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-chile-blue/10 text-chile-blue dark:bg-chile-blue/20 dark:text-blue-300;
+  }
+
+  .badge-success {
+    @apply badge bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400;
+  }
+
+  .badge-warning {
+    @apply badge bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400;
+  }
+
+  /* Guess row states */
+  .guess-row {
+    @apply relative overflow-hidden rounded-xl;
+    @apply transition-all duration-300;
+  }
+
+  .guess-row-empty {
+    @apply guess-row;
+    @apply bg-slate-100 dark:bg-slate-800/50;
+    @apply border-2 border-dashed border-slate-300 dark:border-slate-700;
+    @apply hover:border-chile-blue/50 hover:bg-slate-50 dark:hover:bg-slate-800;
+    @apply cursor-pointer;
+  }
+
+  .guess-row-filled {
+    @apply guess-row;
+    @apply bg-white dark:bg-slate-800;
+    @apply border border-slate-200 dark:border-slate-700;
+    @apply shadow-card;
+  }
+
+  /* Proximity colors */
+  .proximity-perfect {
+    @apply bg-gradient-to-r from-emerald-400 to-green-500 text-white;
+    @apply shadow-glow-green;
+  }
+
+  .proximity-close {
+    @apply bg-gradient-to-r from-yellow-400 to-amber-500 text-white;
+  }
+
+  .proximity-medium {
+    @apply bg-gradient-to-r from-orange-400 to-orange-500 text-white;
+  }
+
+  .proximity-far {
+    @apply bg-gradient-to-r from-slate-300 to-slate-400 text-slate-700;
+    @apply dark:from-slate-600 dark:to-slate-700 dark:text-slate-300;
+  }
+
+  /* Direction arrow container */
+  .direction-arrow {
+    @apply flex items-center justify-center;
+    @apply w-10 h-10 rounded-full;
+    @apply bg-slate-100 dark:bg-slate-700;
+    @apply text-xl;
+  }
+
+  /* Overlay modal */
+  .modal-overlay {
+    @apply fixed inset-0 z-50;
+    @apply bg-black/50 backdrop-blur-sm;
+    @apply flex items-center justify-center p-4;
+    @apply animate-fadeIn;
+  }
+
+  .modal-content {
+    @apply glass-card w-full max-w-lg max-h-[90vh] overflow-auto;
+    @apply animate-slideUp;
+  }
+
+  /* Toggle switch */
+  .toggle {
+    @apply relative inline-flex h-6 w-11 items-center rounded-full;
+    @apply transition-colors duration-200;
+  }
+
+  .toggle-enabled {
+    @apply bg-chile-blue;
+  }
+
+  .toggle-disabled {
+    @apply bg-slate-300 dark:bg-slate-600;
+  }
+
+  .toggle-handle {
+    @apply inline-block h-4 w-4 transform rounded-full bg-white;
+    @apply transition-transform duration-200;
+    @apply shadow-md;
+  }
+
+  /* Country image container */
+  .country-image-container {
+    @apply relative flex items-center justify-center;
+    @apply p-4 rounded-2xl;
+    @apply bg-gradient-to-br from-slate-50 to-slate-100;
+    @apply dark:from-slate-800 dark:to-slate-900;
+    @apply border border-slate-200 dark:border-slate-700;
+    @apply shadow-inner;
+  }
+
+  /* Shimmer loading effect */
+  .shimmer {
+    @apply relative overflow-hidden;
+  }
+
+  .shimmer::after {
+    content: '';
+    @apply absolute inset-0;
+    @apply bg-gradient-to-r from-transparent via-white/20 to-transparent;
+    @apply animate-shimmer;
+    background-size: 200% 100%;
+  }
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@layer utilities {
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-chile-blue to-chile-red;
+  }
+
+  .text-gradient-chile {
+    @apply bg-clip-text text-transparent;
+    @apply bg-gradient-chile;
+  }
+
+  /* Glow effects */
+  .glow-blue {
+    box-shadow: 0 0 20px rgba(0, 51, 160, 0.4);
+  }
+
+  .glow-red {
+    box-shadow: 0 0 20px rgba(213, 43, 30, 0.4);
+  }
+
+  .glow-green {
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+  }
+
+  /* Animation delays */
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+
+  /* Hover lift effect */
+  .hover-lift {
+    @apply transition-transform duration-200;
+    @apply hover:-translate-y-1;
+  }
+
+  /* Focus visible ring */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-chile-blue/50 focus:ring-offset-2;
+  }
+}
+
+/* Toast customization */
+.Toastify__toast {
+  @apply rounded-xl shadow-lg !important;
+}
+
+.Toastify__toast--success {
+  @apply bg-emerald-500 !important;
+}
+
+.Toastify__toast--error {
+  @apply bg-red-500 !important;
+}
+
+.Toastify__toast--info {
+  @apply bg-chile-blue !important;
+}
+
+/* Autosuggest customization */
+.react-autosuggest__container {
+  @apply relative;
+}
+
+.react-autosuggest__suggestions-container {
+  @apply absolute z-50 w-full;
+  @apply bottom-full mb-2;
+  @apply max-h-60 overflow-auto;
+  @apply rounded-xl shadow-lg;
+  @apply bg-white dark:bg-slate-800;
+  @apply border border-slate-200 dark:border-slate-700;
+}
+
+.react-autosuggest__suggestions-list {
+  @apply list-none m-0 p-0;
+}
+
+.react-autosuggest__suggestion {
+  @apply px-4 py-3 cursor-pointer;
+  @apply transition-colors duration-150;
+  @apply border-b border-slate-100 dark:border-slate-700 last:border-0;
+}
+
+.react-autosuggest__suggestion:hover,
+.react-autosuggest__suggestion--highlighted {
+  @apply bg-slate-50 dark:bg-slate-700;
 }
