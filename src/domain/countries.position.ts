@@ -1,5 +1,5 @@
 /* eslint-disable prettier/prettier */
-import { Country } from "./countries";
+import type { Country } from "./countries";
 
 export const countries: Country[] = [
   {

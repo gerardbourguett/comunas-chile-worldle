@@ -1,13 +1,13 @@
-import { Guess } from "../domain/guess";
+import type { Guess } from "../domain/guess";
 import { GuessRow } from "./GuessRow";
-import React from "react";
-import { SettingsData } from "../hooks/useSettings";
+import type { RefObject } from "react";
+import type { SettingsData } from "../hooks/useSettings";
 
 interface GuessesProps {
   rowCount: number;
   guesses: Guess[];
   settingsData: SettingsData;
-  countryInputRef?: React.RefObject<HTMLInputElement>;
+  countryInputRef?: RefObject<HTMLInputElement | null>;
 }
 
 export function Guesses({

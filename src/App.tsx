@@ -1,7 +1,7 @@
 import { ToastContainer, Flip } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Game } from "./components/Game";
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Infos } from "./components/panels/Infos";
 import { useTranslation } from "react-i18next";
 import { InfosFr } from "./components/panels/InfosFr";
@@ -9,8 +9,6 @@ import { Settings } from "./components/panels/Settings";
 import { useSettings } from "./hooks/useSettings";
 import { Worldle } from "./components/Worldle";
 import { Stats } from "./components/panels/Stats";
-import { useReactPWAInstall } from "@teuteuf/react-pwa-install";
-import { InstallButton } from "./components/InstallButton";
 import { getDayString, useTodays } from "./hooks/useTodays";
 
 const supportLink: Record<string, string> = {
@@ -22,8 +20,6 @@ function App() {
 
   const dayString = useMemo(getDayString, []);
   const [{ country }] = useTodays(dayString);
-
-  const { pwaInstall, supported, isInstalled } = useReactPWAInstall();
 
   const [infoOpen, setInfoOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -47,8 +43,6 @@ function App() {
         transition={Flip}
         theme={settingsData.theme}
         autoClose={2000}
-        bodyClassName="font-semibold text-center"
-        toastClassName="!rounded-xl !shadow-lg"
       />
       {i18n.resolvedLanguage === "fr" ? (
         <InfosFr
@@ -102,10 +96,6 @@ function App() {
                     />
                   </svg>
                 </button>
-
-                {supported() && !isInstalled() && (
-                  <InstallButton pwaInstall={pwaInstall} />
-                )}
 
                 {/* Logo central */}
                 <h1 className="text-2xl md:text-3xl font-display font-bold tracking-tight text-center flex-auto">

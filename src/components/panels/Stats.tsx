@@ -1,8 +1,8 @@
-import React from "react";
 import { useTranslation } from "react-i18next";
 import { formatDistance } from "../../domain/geography";
 import { getStatsData } from "../../domain/stats";
 import { Panel } from "./Panel";
+import type { ReactNode } from "react";
 
 interface StatsProps {
   isOpen: boolean;
@@ -205,7 +205,7 @@ interface StatsTileProps {
   label: string;
   suffix?: string;
   highlight?: boolean;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
 }
 
 function StatsTile({

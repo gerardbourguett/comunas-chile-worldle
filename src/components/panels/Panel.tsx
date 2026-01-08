@@ -1,11 +1,10 @@
-import Modal from "react-modal";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 interface PanelProps {
   title: string;
   isOpen: boolean;
   close: () => void;
-  children?: React.ReactNode;
+  children?: ReactNode;
   debugAction?: () => void;
 }
 
@@ -17,6 +16,7 @@ export function Panel({
   debugAction,
 }: PanelProps) {
   const [debug, setDebug] = useState(5);
+
   useEffect(() => {
     setDebug(5);
   }, [isOpen]);
@@ -27,19 +27,54 @@ export function Panel({
     }
   }, [debug, debugAction]);
 
+  // Handle escape key
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isOpen) {
+        close();
+      }
+    };
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [isOpen, close]);
+
+  // Prevent body scroll when modal is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  if (!isOpen) return null;
+
   return (
-    <Modal
-      isOpen={isOpen}
-      onRequestClose={close}
-      className="flex items-center justify-center min-h-screen p-4"
-      overlayClassName="fixed inset-0 bg-black/50 backdrop-blur-sm z-50"
-      ariaHideApp={false}
+    <div
+      className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) close();
+      }}
+      role="dialog"
+      aria-modal="true"
     >
-      <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden animate-slideUp">
+      <div
+        className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden"
+        style={{ animation: "slideUp 400ms ease-out forwards" }}
+      >
         {/* Header del modal */}
-        <header className="bg-gradient-to-r from-chile-blue to-chile-blue-light px-6 py-4 flex items-center justify-between">
+        <header
+          className="px-6 py-4 flex items-center justify-between"
+          style={{
+            background:
+              "linear-gradient(to right, var(--color-chile-blue), var(--color-chile-blue-light))",
+          }}
+        >
           <h2
-            className="text-xl font-display font-bold text-white tracking-wide"
+            className="text-xl font-display font-bold text-white tracking-wide cursor-pointer"
             onClick={() => setDebug((prev) => prev - 1)}
           >
             {title}
@@ -71,6 +106,6 @@ export function Panel({
           {children}
         </div>
       </div>
-    </Modal>
+    </div>
   );
 }

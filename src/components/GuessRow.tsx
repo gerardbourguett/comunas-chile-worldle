@@ -3,10 +3,10 @@ import {
   formatDistance,
   getDirectionEmoji,
 } from "../domain/geography";
-import { Guess } from "../domain/guess";
-import React, { useCallback, useEffect, useState } from "react";
+import type { Guess } from "../domain/guess";
+import { useCallback, useEffect, useState, type RefObject } from "react";
 import CountUp from "react-countup";
-import { SettingsData } from "../hooks/useSettings";
+import type { SettingsData } from "../hooks/useSettings";
 
 const SQUARE_ANIMATION_LENGTH = 200;
 type AnimationState = "NOT_STARTED" | "RUNNING" | "ENDED";
@@ -14,7 +14,7 @@ type AnimationState = "NOT_STARTED" | "RUNNING" | "ENDED";
 interface GuessRowProps {
   guess?: Guess;
   settingsData: SettingsData;
-  countryInputRef?: React.RefObject<HTMLInputElement>;
+  countryInputRef?: RefObject<HTMLInputElement | null>;
 }
 
 // Función para obtener el color de proximidad

@@ -1,5 +1,5 @@
 /* eslint-disable prettier/prettier */
-import { Guess } from "./guess";
+import type { Guess } from "./guess";
 
 const MAX_DISTANCE_ON_EARTH = 1_000_000;
 

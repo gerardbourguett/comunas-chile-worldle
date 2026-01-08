@@ -1,4 +1,4 @@
-import { Direction } from "./geography";
+import type { Direction } from "./geography";
 
 export interface Guess {
   name: string;

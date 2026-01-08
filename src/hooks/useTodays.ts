@@ -5,11 +5,11 @@ import seedrandom from "seedrandom";
 import {
   bigEnoughCountriesWithImage,
   countriesWithImage,
-  Country,
   smallCountryLimit,
+  type Country,
 } from "../domain/countries";
 import { areas } from "../domain/countries.area";
-import { Guess, loadAllGuesses, saveGuesses } from "../domain/guess";
+import { loadAllGuesses, saveGuesses, type Guess } from "../domain/guess";
 
 const forcedCountries: Record<string, string> = {
   "2022-02-02": "TD",

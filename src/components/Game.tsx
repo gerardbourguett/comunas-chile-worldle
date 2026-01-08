@@ -1,10 +1,10 @@
-import React, {
-  ReactText,
+import {
   useCallback,
   useEffect,
   useMemo,
   useRef,
   useState,
+  type FormEvent,
 } from "react";
 import { toast } from "react-toastify";
 import { getCountryName, sanitizeCountryName } from "../domain/countries";
@@ -13,7 +13,7 @@ import * as geolib from "geolib";
 import { Share } from "./Share";
 import { Guesses } from "./Guesses";
 import { useTranslation } from "react-i18next";
-import { SettingsData } from "../hooks/useSettings";
+import type { SettingsData } from "../hooks/useSettings";
 import { useMode } from "../hooks/useMode";
 import { getDayString, useTodays } from "../hooks/useTodays";
 import { countries } from "../domain/countries.position";
@@ -39,9 +39,10 @@ export function Game({ settingsData, updateSettings }: GameProps) {
 
   const [todays, addGuess, randomAngle, imageScale] = useTodays(dayString);
   const { country, guesses } = todays;
+  const lang = i18n.resolvedLanguage ?? "es";
   const countryName = useMemo(
-    () => (country ? getCountryName(i18n.resolvedLanguage, country) : ""),
-    [country, i18n.resolvedLanguage]
+    () => (country ? getCountryName(lang, country) : ""),
+    [country, lang]
   );
 
   const [currentGuess, setCurrentGuess] = useState("");
@@ -63,16 +64,15 @@ export function Game({ settingsData, updateSettings }: GameProps) {
   const hasWon = guesses[guesses.length - 1]?.distance === 0;
 
   const handleSubmit = useCallback(
-    (e: React.FormEvent<HTMLFormElement>) => {
+    (e: FormEvent<HTMLFormElement>) => {
       if (country == null) {
         return;
       }
       e.preventDefault();
       const guessedCountry = countries.find(
         (country) =>
-          sanitizeCountryName(
-            getCountryName(i18n.resolvedLanguage, country)
-          ) === sanitizeCountryName(currentGuess)
+          sanitizeCountryName(getCountryName(lang, country)) ===
+          sanitizeCountryName(currentGuess)
       );
 
       if (guessedCountry == null) {
@@ -98,24 +98,21 @@ export function Game({ settingsData, updateSettings }: GameProps) {
         toast.success(t("welldone"), { delay: 2000 });
       }
     },
-    [addGuess, country, currentGuess, i18n.resolvedLanguage, t]
+    [addGuess, country, currentGuess, lang, t]
   );
 
   useEffect(() => {
-    let toastId: ReactText;
+    let toastId: string | number | undefined;
     const { country, guesses } = todays;
     if (
       country &&
       guesses.length === MAX_TRY_COUNT &&
       guesses[guesses.length - 1].distance > 0
     ) {
-      toastId = toast.info(
-        getCountryName(i18n.resolvedLanguage, country).toUpperCase(),
-        {
-          autoClose: false,
-          delay: 2000,
-        }
-      );
+      toastId = toast.info(getCountryName(lang, country).toUpperCase(), {
+        autoClose: false,
+        delay: 2000,
+      });
     }
 
     return () => {
@@ -123,7 +120,7 @@ export function Game({ settingsData, updateSettings }: GameProps) {
         toast.dismiss(toastId);
       }
     };
-  }, [todays, i18n.resolvedLanguage]);
+  }, [todays, lang]);
 
   return (
     <div className="flex-grow flex flex-col gap-4">
@@ -342,7 +339,7 @@ export function Game({ settingsData, updateSettings }: GameProps) {
               </a>
               <a
                 className="btn-secondary flex-1 flex items-center justify-center gap-2 text-center"
-                href={`https://${i18n.resolvedLanguage}.wikipedia.org/wiki/${countryName}`}
+                href={`https://${lang}.wikipedia.org/wiki/${countryName}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >

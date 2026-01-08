@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { SettingsData } from "../../hooks/useSettings";
+import type { SettingsData } from "../../hooks/useSettings";
 import { Panel } from "./Panel";
 
 interface SettingsProps {
@@ -46,7 +46,7 @@ function SettingRow({
 }: {
   label: string;
   description?: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <div className="flex items-center justify-between py-4 border-b border-slate-100 dark:border-slate-800 last:border-0">

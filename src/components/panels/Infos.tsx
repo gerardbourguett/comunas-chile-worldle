@@ -1,11 +1,8 @@
-/* eslint-disable prettier/prettier */
 import { Guesses } from "../Guesses";
 import { Panel } from "./Panel";
-import React from "react";
 import { Worldle } from "../Worldle";
 import { formatDistance } from "../../domain/geography";
-import { SettingsData } from "../../hooks/useSettings";
-import { Twemoji } from "@teuteuf/react-emoji-render";
+import type { SettingsData } from "../../hooks/useSettings";
 
 interface InfosProps {
   isOpen: boolean;
@@ -100,8 +97,7 @@ export function Infos({ isOpen, close, settingsData }: InfosProps) {
           <div className="my-2">
             Próximo intento,{" "}
             <span className="uppercase font-bold">San Vicente</span>, es la
-            comuna escondida. ¡Felicitaciones!{" "}
-            <Twemoji text="🎉" options={{ className: "inline-block" }} />
+            comuna escondida. ¡Felicitaciones! 🎉
           </div>
         </div>
       </div>
